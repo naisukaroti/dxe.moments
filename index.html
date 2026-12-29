@@ -53,7 +53,6 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -webkit-tap-highlight-color: transparent;
-            /* Static soft warm ivory/sage/slate background: zero repaint, zero animation */
             background-color: var(--bg-ivory);
             background-image:
                 radial-gradient(ellipse 70% 50% at 15% 0%, rgba(230, 237, 232, 0.72) 0%, rgba(230, 237, 232, 0) 100%),
@@ -108,7 +107,6 @@
             margin-bottom: 18px;
         }
 
-        /* Editorial archival stamp */
         .hero-stamp {
             display: inline-flex;
             align-items: center;
@@ -133,7 +131,6 @@
             margin-bottom: 14px;
         }
 
-        /* Editorial serif description */
         .hero-tagline {
             font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
             font-size: clamp(0.95rem, 2.2vw, 1.06rem);
@@ -144,7 +141,6 @@
             margin: 0 auto 20px;
         }
 
-        /* Emphasized focal quote with oversized decorative quotation marks */
         .hero-quote {
             position: relative;
             display: inline-block;
@@ -194,7 +190,6 @@
             line-height: 1;
         }
 
-        /* Botanical & sparkle hairline dividers */
         .ornament-divider {
             display: flex;
             align-items: center;
@@ -228,7 +223,9 @@
             flex-shrink: 0;
         }
 
-        /* Delicate archival corner brackets */
+        /* =========================================================
+           4. TIME CAPSULE TICKET
+           ========================================================= */
         .corner-frame {
             position: relative;
         }
@@ -247,6 +244,32 @@
         .corner-flourish.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; border-top-right-radius: 5px; }
         .corner-flourish.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; border-bottom-left-radius: 5px; }
         .corner-flourish.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; border-bottom-right-radius: 5px; }
+
+        .ticket {
+            background: var(--surface-card);
+            border: 1px solid var(--line-hairline);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 44px;
+            overflow: hidden;
+        }
+
+        .ticket-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 20px;
+            border-bottom: 1px dashed var(--line-hairline);
+            background: rgba(250, 249, 246, 0.7);
+            font-size: 12px;
+        }
+
+        .ticket-date {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--ink-secondary);
+        }
 
         .ticket-live {
             display: inline-flex;
@@ -331,7 +354,6 @@
             display: flex;
             align-items: baseline;
             gap: 10px;
-            padding-bottom: 0;
         }
 
         @media (min-width: 640px) {
@@ -454,6 +476,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 20%;
             display: block;
         }
 
@@ -513,7 +536,6 @@
             margin-top: 12px;
         }
 
-        /* Subtle translucent sage/sand washi-tape strip on empty frame */
         .empty-tape {
             position: absolute;
             top: -10px;
@@ -641,6 +663,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 20%;
             display: block;
         }
 
@@ -866,12 +889,6 @@
             dxe.moments
         </footer>
     </div>
-            </div>
-        </main>
-
-        <!-- Minimal Footer -->
-        <footer class="footer">dxe.moments</footer>
-    </div>
 
     <!-- Full-Screen Lightbox Modal -->
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
@@ -906,9 +923,23 @@
             const START_DATE = '2026-11-29T00:00:00+07:00';
             const START_MS = new Date(START_DATE).getTime();
 
-            // Daftar foto kosong, siap diisi dari folder images/ di GitHub Pages.
-            // Format: { src: 'images/foto1.jpg', title: '...', date: '2026-11-29', category: 'Jalan-jalan', caption: '...' }
-            const PHOTOS = [];
+            // Foto sejajar dengan index.html di repository GitHub Pages
+            const PHOTOS = [
+                {
+                    src: '1000109119.jpg',
+                    title: 'Peace & Pohon Natal',
+                    date: '2026-12-25',
+                    category: 'Momen Spesial',
+                    caption: 'Di depan pohon Natal yang penuh warna, pose dua jari ini jadi cara paling jujur buat nyimpen rasa senang yang nggak perlu banyak kata.'
+                },
+                {
+                    src: '1000109061.jpg',
+                    title: 'Siang di Ria Ratu Damai',
+                    date: '2026-12-25',
+                    category: 'Jalan-jalan',
+                    caption: 'Langit biru, langkah yang searah, dan siang yang terasa lebih pelan karena ada kamu di samping.'
+                }
+            ];
 
             const CATEGORIES = ['Semua', 'Jalan-jalan', 'Candid', 'Momen Spesial'];
 
@@ -1100,4 +1131,3 @@
     </script>
 </body>
 </html>
-```
