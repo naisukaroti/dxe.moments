@@ -621,7 +621,7 @@
         .lightbox-dialog {
             width: 100%;
             max-width: 880px;
-            max-height: 92vh;
+            max-height: 90vh;
             background: var(--surface-solid);
             border: 1px solid var(--line-hairline);
             border-radius: var(--radius-card);
@@ -644,17 +644,20 @@
         }
 
         .lightbox-media {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            flex: 0 0 auto;
+            aspect-ratio: 4 / 3;
+            max-height: 44vh;
             background: #eceae3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 220px;
-            max-height: 52vh;
+            overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .lightbox-media {
                 width: 60%;
+                aspect-ratio: auto;
                 max-height: 85vh;
             }
         }
@@ -668,7 +671,13 @@
         }
 
         .lightbox-panel {
-            padding: 22px 24px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            flex: 1 1 auto;
+            min-height: 0;
+            background: var(--surface-solid);
+            padding: 20px 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -687,7 +696,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .lb-cat {
@@ -699,9 +708,11 @@
             font-weight: 600;
             letter-spacing: 0.04em;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .lb-close {
+            flex-shrink: 0;
             width: 34px;
             height: 34px;
             border-radius: 50%;
@@ -732,7 +743,7 @@
             font-style: italic;
             font-size: 13px;
             color: var(--ink-muted);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .lb-caption {
@@ -746,7 +757,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-top: 24px;
+            margin-top: 20px;
             padding-top: 14px;
             border-top: 1px solid var(--line-subtle);
         }
