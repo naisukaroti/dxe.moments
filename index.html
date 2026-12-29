@@ -1,0 +1,1104 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dxe.moments — Arsip Kenangan Kita</title>
+    <style>
+        /* =========================================================
+           1. RESET & DESIGN TOKENS (EDITORIAL ARCHIVE, ZERO OVERHEAD)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-ivory: #f7f6f2;
+            --surface-card: rgba(255, 255, 255, 0.85);
+            --surface-solid: #faf9f6;
+
+            --ink-primary: #2d312e;
+            --ink-secondary: #5f6661;
+            --ink-muted: #9c958b;
+
+            --accent-rose: #6b8577;
+            --accent-mauve: #6c8294;
+            --accent-rose-soft: rgba(107, 133, 119, 0.12);
+            --line-hairline: #dcdad3;
+            --line-subtle: rgba(45, 49, 46, 0.08);
+
+            --radius-card: 20px;
+            --radius-sm: 12px;
+            --radius-pill: 9999px;
+
+            --shadow-soft:
+                inset 0 1px 0 #ffffff,
+                0 10px 28px -18px rgba(45, 49, 46, 0.16);
+
+            --font-serif: Georgia, "Times New Roman", serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--ink-primary);
+            min-height: 100vh;
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            /* Static soft warm ivory/sage/slate background: zero repaint, zero animation */
+            background-color: var(--bg-ivory);
+            background-image:
+                radial-gradient(ellipse 70% 50% at 15% 0%, rgba(230, 237, 232, 0.72) 0%, rgba(230, 237, 232, 0) 100%),
+                radial-gradient(ellipse 65% 45% at 88% 12%, rgba(229, 235, 240, 0.65) 0%, rgba(229, 235, 240, 0) 100%),
+                radial-gradient(ellipse 80% 50% at 50% 100%, rgba(239, 234, 226, 0.68) 0%, rgba(239, 234, 226, 0) 100%);
+            background-repeat: no-repeat;
+        }
+
+        /* =========================================================
+           2. PAGE CONTAINER
+           ========================================================= */
+        .page {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 18px 64px;
+        }
+
+        @media (min-width: 640px) {
+            .page {
+                padding: 64px 32px 84px;
+            }
+        }
+
+        /* =========================================================
+           3. CENTERED EDITORIAL HERO
+           ========================================================= */
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        @media (min-width: 640px) {
+            .hero {
+                margin-bottom: 44px;
+            }
+        }
+
+        .monogram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-hairline);
+            background: rgba(255, 255, 255, 0.65);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            color: var(--accent-rose);
+            margin-bottom: 18px;
+        }
+
+        /* Editorial archival stamp */
+        .hero-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-mauve);
+            margin-bottom: 14px;
+            opacity: 0.85;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(2.15rem, 6vw, 3.1rem);
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+            color: var(--ink-primary);
+            margin-bottom: 14px;
+        }
+
+        /* Editorial serif description */
+        .hero-tagline {
+            font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+            font-size: clamp(0.95rem, 2.2vw, 1.06rem);
+            line-height: 1.78;
+            letter-spacing: 0.015em;
+            color: var(--ink-secondary);
+            max-width: 540px;
+            margin: 0 auto 20px;
+        }
+
+        /* Emphasized focal quote with oversized decorative quotation marks */
+        .hero-quote {
+            position: relative;
+            display: inline-block;
+            font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.08rem, 2.6vw, 1.28rem);
+            line-height: 1.55;
+            letter-spacing: 0.01em;
+            color: #242a26;
+            max-width: 520px;
+            margin: 4px auto 0;
+            padding: 14px 26px;
+            background: rgba(107, 133, 119, 0.075);
+            border-top: 1px solid rgba(107, 133, 119, 0.34);
+            border-bottom: 1px solid rgba(107, 133, 119, 0.34);
+            border-radius: 10px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .hero-quote::before,
+        .hero-quote::after {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: normal;
+            font-size: 2.1rem;
+            line-height: 0;
+            vertical-align: -0.32em;
+            color: var(--accent-rose);
+            opacity: 0.72;
+        }
+
+        .hero-quote::before {
+            content: "“";
+            margin-right: 6px;
+        }
+
+        .hero-quote::after {
+            content: "”";
+            margin-left: 6px;
+            color: var(--accent-mauve);
+        }
+
+        .sparkle-mark {
+            font-size: 11px;
+            color: var(--accent-rose);
+            opacity: 0.78;
+            line-height: 1;
+        }
+
+        /* Botanical & sparkle hairline dividers */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 22px auto 0;
+            max-width: 240px;
+        }
+
+        .ornament-divider.is-section {
+            margin: 0 auto 44px;
+            max-width: 340px;
+        }
+
+        .ornament-divider.is-footer {
+            margin: 0 auto 14px;
+            max-width: 180px;
+        }
+
+        .ornament-line {
+            flex: 1;
+            height: 1px;
+            border-top: 1px dotted var(--line-hairline);
+        }
+
+        .botanical-svg {
+            width: 34px;
+            height: 18px;
+            color: var(--accent-rose);
+            opacity: 0.72;
+            flex-shrink: 0;
+        }
+
+        /* Delicate archival corner brackets */
+        .corner-frame {
+            position: relative;
+        }
+
+        .corner-flourish {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            pointer-events: none;
+            border-color: var(--accent-rose);
+            border-style: solid;
+            opacity: 0.55;
+        }
+
+        .corner-flourish.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; border-top-left-radius: 5px; }
+        .corner-flourish.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; border-top-right-radius: 5px; }
+        .corner-flourish.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; border-bottom-left-radius: 5px; }
+        .corner-flourish.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; border-bottom-right-radius: 5px; }
+
+        .ticket-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: var(--accent-rose);
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-rose);
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 22px 8px;
+        }
+
+        @media (min-width: 640px) {
+            .ticket-grid {
+                padding: 28px 16px;
+            }
+        }
+
+        .ticket-cell {
+            text-align: center;
+            padding: 4px 6px;
+            position: relative;
+        }
+
+        .ticket-cell + .ticket-cell {
+            border-left: 1px solid var(--line-subtle);
+        }
+
+        .ticket-num {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 4.8vw, 2.35rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--ink-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ticket-num.is-accent {
+            color: var(--accent-rose);
+        }
+
+        .ticket-unit {
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-top: 6px;
+        }
+
+        /* =========================================================
+           5. GALLERY HEADER & UNDERLINE FILTER TABS
+           ========================================================= */
+        .gallery-head {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line-subtle);
+            margin-bottom: 28px;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-head {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+                padding-bottom: 0;
+            }
+        }
+
+        .gallery-title-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding-bottom: 0;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-title-wrap {
+                padding-bottom: 12px;
+            }
+        }
+
+        .gallery-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.45rem, 3vw, 1.75rem);
+            color: var(--ink-primary);
+        }
+
+        .gallery-count {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tabs {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            margin-bottom: -15px;
+        }
+
+        @media (min-width: 640px) {
+            .tabs {
+                gap: 24px;
+                margin-bottom: -1px;
+            }
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex-shrink: 0;
+            background: transparent;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            padding: 6px 2px 12px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            cursor: pointer;
+            transition: opacity 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-rose);
+            border-bottom-color: var(--accent-rose);
+        }
+
+        /* =========================================================
+           6. PHOTO GRID (POLAROID / ARCHIVE CARDS)
+           ========================================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 580px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+
+        .photo-card {
+            background: var(--surface-card);
+            border: 1px solid var(--line-hairline);
+            border-radius: var(--radius-card);
+            padding: 10px 10px 16px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        @media (hover: hover) {
+            .photo-card:hover {
+                transform: translateY(-3px);
+            }
+        }
+
+        .photo-card:active {
+            transform: scale(0.985);
+        }
+
+        .photo-frame {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #eceae3;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-meta-body {
+            padding: 14px 6px 0;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .photo-title {
+            font-family: var(--font-serif);
+            font-size: 16.5px;
+            font-weight: 400;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+        }
+
+        .photo-caption {
+            font-size: 12.5px;
+            color: var(--ink-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .photo-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line-subtle);
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        .photo-cat {
+            color: var(--accent-rose);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* =========================================================
+           7. MINIMALIST FRAMED EMPTY STATE (HEADING ONLY)
+           ========================================================= */
+        .empty-state {
+            display: none;
+            position: relative;
+            background: var(--surface-card);
+            border: 1px solid var(--line-hairline);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        /* Subtle translucent sage/sand washi-tape strip on empty frame */
+        .empty-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 84px;
+            height: 20px;
+            border-radius: 2px;
+            background: rgba(218, 226, 219, 0.78);
+            border: 1px solid rgba(107, 133, 119, 0.28);
+            box-shadow: 0 2px 6px rgba(45, 49, 46, 0.06);
+            pointer-events: none;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-inner {
+            border: 1px dashed var(--line-hairline);
+            border-radius: var(--radius-sm);
+            padding: 56px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 34px;
+            height: 34px;
+            color: var(--accent-rose);
+            opacity: 0.72;
+        }
+
+        .empty-heading {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 18px;
+            color: var(--ink-secondary);
+        }
+
+        /* =========================================================
+           8. FOOTER
+           ========================================================= */
+        .footer {
+            text-align: center;
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line-subtle);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--ink-muted);
+            letter-spacing: 0.04em;
+        }
+
+        /* =========================================================
+           9. FULL-SCREEN LIGHTBOX MODAL
+           ========================================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(45, 49, 46, 0.62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-dialog {
+            width: 100%;
+            max-width: 880px;
+            max-height: 92vh;
+            background: var(--surface-solid);
+            border: 1px solid var(--line-hairline);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 48px -20px rgba(38, 26, 30, 0.42);
+            transform: scale(0.97);
+            transition: transform 0.2s ease;
+        }
+
+        .lightbox.open .lightbox-dialog {
+            transform: scale(1);
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-dialog {
+                flex-direction: row;
+            }
+        }
+
+        .lightbox-media {
+            background: #eceae3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            max-height: 52vh;
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-media {
+                width: 60%;
+                max-height: 85vh;
+            }
+        }
+
+        .lightbox-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox-panel {
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-panel {
+                width: 40%;
+                padding: 28px;
+            }
+        }
+
+        .lb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .lb-cat {
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-rose-soft);
+            color: var(--accent-rose);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .lb-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line-hairline);
+            background: var(--surface-solid);
+            color: var(--ink-primary);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .lb-close:active { transform: scale(0.94); }
+
+        .lb-title {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+        }
+
+        .lb-date {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 13px;
+            color: var(--ink-muted);
+            margin-bottom: 16px;
+        }
+
+        .lb-caption {
+            font-size: 13.5px;
+            color: var(--ink-secondary);
+            line-height: 1.65;
+        }
+
+        .lb-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line-subtle);
+        }
+
+        .lb-btn {
+            flex: 1;
+            padding: 9px 10px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-hairline);
+            background: transparent;
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .lb-btn:hover { opacity: 0.75; }
+        .lb-btn:active { transform: scale(0.96); }
+
+        .lb-counter {
+            font-size: 12px;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+            padding: 0 4px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <!-- Centered Editorial Hero -->
+        <header class="hero">
+            <div class="hero-stamp">
+                <span class="sparkle-mark" aria-hidden="true">✦</span>
+                <span>EST. 2026 &middot; ARCHIVE NO. 01</span>
+                <span class="sparkle-mark" aria-hidden="true">✦</span>
+            </div>
+            <div>
+                <div class="monogram">D &amp; E</div>
+            </div>
+            <h1 class="hero-title">dxe.moments</h1>
+            <p class="hero-tagline">Bukan sekadar kumpulan foto, melainkan jejak kecil dari tawa, cerita, dan hari-hari sederhana yang ingin selalu kita ingat.</p>
+            <p class="hero-quote">Karena beberapa momen terlalu berharga untuk sekadar lewat di ingatan.</p>
+            <div class="ornament-divider" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <svg class="botanical-svg" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9h32"/>
+                    <path d="M18 9c-2-4-5-6-8-5 1 3 4 5 8 5z"/>
+                    <path d="M18 9c2-4 5-6 8-5-1 3-4 5-8 5z"/>
+                    <path d="M18 9c-2 4-5 6-8 5 1-3 4-5 8-5z"/>
+                    <path d="M18 9c2 4 5 6 8 5-1-3-4-5-8-5z"/>
+                    <circle cx="18" cy="9" r="1.4" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="ornament-line"></span>
+            </div>
+        </header>
+
+        <!-- Time Capsule Ticket Counter (Locked to 29 November 2026) -->
+        <section class="ticket corner-frame" aria-label="Penghitung waktu bersama">
+            <span class="corner-flourish tl" aria-hidden="true"></span>
+            <span class="corner-flourish tr" aria-hidden="true"></span>
+            <span class="corner-flourish bl" aria-hidden="true"></span>
+            <span class="corner-flourish br" aria-hidden="true"></span>
+            <div class="ticket-head">
+                <span class="ticket-date">Sejak 29 November 2026</span>
+                <span class="ticket-live">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Aktif
+                </span>
+            </div>
+            <div class="ticket-grid">
+                <div class="ticket-cell">
+                    <div id="c-days" class="ticket-num">0</div>
+                    <div class="ticket-unit">Hari</div>
+                </div>
+                <div class="ticket-cell">
+                    <div id="c-hours" class="ticket-num">00</div>
+                    <div class="ticket-unit">Jam</div>
+                </div>
+                <div class="ticket-cell">
+                    <div id="c-minutes" class="ticket-num">00</div>
+                    <div class="ticket-unit">Menit</div>
+                </div>
+                <div class="ticket-cell">
+                    <div id="c-seconds" class="ticket-num is-accent">00</div>
+                    <div class="ticket-unit">Detik</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ornament-divider is-section" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="sparkle-mark">✦</span>
+            <span class="ornament-line"></span>
+        </div>
+
+        <!-- Gallery Section -->
+        <main id="galeri" aria-label="Galeri Kenangan">
+            <div class="gallery-head">
+                <div class="gallery-title-wrap">
+                    <h2 class="gallery-title">Galeri Kenangan</h2>
+                    <span id="photo-count" class="gallery-count">0 momen</span>
+                </div>
+                <div id="filter-tabs" class="tabs" role="tablist" aria-label="Filter kategori foto"></div>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid"></div>
+
+            <!-- Minimalist Archival Empty State (Heading Only) -->
+            <div id="empty-state" class="empty-state corner-frame">
+                <div class="empty-tape" aria-hidden="true"></div>
+                <span class="corner-flourish tl" aria-hidden="true"></span>
+                <span class="corner-flourish tr" aria-hidden="true"></span>
+                <span class="corner-flourish bl" aria-hidden="true"></span>
+                <span class="corner-flourish br" aria-hidden="true"></span>
+                <div class="empty-inner">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                    <h3 class="empty-heading">Belum ada foto di album ini</h3>
+                </div>
+            </div>
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="footer">
+            <div class="ornament-divider is-footer" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <svg class="botanical-svg" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9h28"/>
+                    <path d="M18 9c-1.8-3.2-4.4-4.8-7-4 1 2.4 3.5 4 7 4z"/>
+                    <path d="M18 9c1.8-3.2 4.4-4.8 7-4-1 2.4-3.5 4-7 4z"/>
+                </svg>
+                <span class="ornament-line"></span>
+            </div>
+            dxe.moments
+        </footer>
+    </div>
+            </div>
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="footer">dxe.moments</footer>
+    </div>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="lightbox-dialog">
+            <div class="lightbox-media">
+                <img id="lb-img" src="" alt="">
+            </div>
+            <div class="lightbox-panel">
+                <div>
+                    <div class="lb-top">
+                        <span id="lb-cat" class="lb-cat">Kategori</span>
+                        <button type="button" id="lb-close" class="lb-close" aria-label="Tutup foto">&times;</button>
+                    </div>
+                    <h3 id="lb-title" class="lb-title">Judul</h3>
+                    <p id="lb-date" class="lb-date">Tanggal</p>
+                    <p id="lb-caption" class="lb-caption">Catatan</p>
+                </div>
+                <div class="lb-nav">
+                    <button type="button" id="lb-prev" class="lb-btn">← Sebelumnya</button>
+                    <span id="lb-counter" class="lb-counter">1 / 1</span>
+                    <button type="button" id="lb-next" class="lb-btn">Berikutnya →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            'use strict';
+
+            // Tanggal jadian dikunci permanen
+            const START_DATE = '2026-11-29T00:00:00+07:00';
+            const START_MS = new Date(START_DATE).getTime();
+
+            // Daftar foto kosong, siap diisi dari folder images/ di GitHub Pages.
+            // Format: { src: 'images/foto1.jpg', title: '...', date: '2026-11-29', category: 'Jalan-jalan', caption: '...' }
+            const PHOTOS = [];
+
+            const CATEGORIES = ['Semua', 'Jalan-jalan', 'Candid', 'Momen Spesial'];
+
+            var activeFilter = 'Semua';
+            var filteredPhotos = PHOTOS.slice();
+            var currentIndex = -1;
+
+            var daysEl = document.getElementById('c-days');
+            var hoursEl = document.getElementById('c-hours');
+            var minutesEl = document.getElementById('c-minutes');
+            var secondsEl = document.getElementById('c-seconds');
+
+            var filterTabs = document.getElementById('filter-tabs');
+            var galleryGrid = document.getElementById('gallery-grid');
+            var emptyState = document.getElementById('empty-state');
+            var photoCount = document.getElementById('photo-count');
+
+            var lightbox = document.getElementById('lightbox');
+            var lbImg = document.getElementById('lb-img');
+            var lbCat = document.getElementById('lb-cat');
+            var lbTitle = document.getElementById('lb-title');
+            var lbDate = document.getElementById('lb-date');
+            var lbCaption = document.getElementById('lb-caption');
+            var lbCounter = document.getElementById('lb-counter');
+            var lbClose = document.getElementById('lb-close');
+            var lbPrev = document.getElementById('lb-prev');
+            var lbNext = document.getElementById('lb-next');
+
+            function escapeHtml(str) {
+                var div = document.createElement('div');
+                div.textContent = str || '';
+                return div.innerHTML;
+            }
+
+            function formatDateID(dateInput) {
+                var d = dateInput instanceof Date
+                    ? dateInput
+                    : new Date(String(dateInput).indexOf('T') !== -1 ? dateInput : dateInput + 'T00:00:00');
+                if (isNaN(d.getTime())) return String(dateInput || '');
+                try {
+                    return d.toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                } catch (err) {
+                    return d.toDateString();
+                }
+            }
+
+            function updateCounter() {
+                var diff = Math.max(0, Date.now() - START_MS);
+                var days = Math.floor(diff / 86400000);
+                var hours = Math.floor((diff % 86400000) / 3600000);
+                var minutes = Math.floor((diff % 3600000) / 60000);
+                var seconds = Math.floor((diff % 60000) / 1000);
+
+                if (daysEl) daysEl.textContent = days.toLocaleString('id-ID');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            function renderTabs() {
+                if (!filterTabs) return;
+                filterTabs.innerHTML = CATEGORIES.map(function (cat) {
+                    var activeClass = activeFilter === cat ? ' active' : '';
+                    var selected = activeFilter === cat ? 'true' : 'false';
+                    return '<button type="button" role="tab" aria-selected="' + selected + '" class="tab-btn' + activeClass + '" data-filter="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
+                }).join('');
+            }
+
+            function renderGallery() {
+                if (!galleryGrid || !emptyState || !photoCount) return;
+
+                filteredPhotos = PHOTOS.filter(function (photo) {
+                    return activeFilter === 'Semua' ? true : photo.category === activeFilter;
+                });
+
+                photoCount.textContent = filteredPhotos.length + ' momen';
+
+                if (filteredPhotos.length === 0) {
+                    galleryGrid.innerHTML = '';
+                    emptyState.classList.add('visible');
+                    return;
+                }
+
+                emptyState.classList.remove('visible');
+                galleryGrid.innerHTML = filteredPhotos.map(function (photo, idx) {
+                    return (
+                        '<article class="photo-card" data-index="' + idx + '">' +
+                            '<div class="photo-frame">' +
+                                '<img src="' + escapeHtml(photo.src) + '" alt="' + escapeHtml(photo.title) + '" loading="lazy">' +
+                            '</div>' +
+                            '<div class="photo-meta-body">' +
+                                '<div>' +
+                                    '<h3 class="photo-title">' + escapeHtml(photo.title) + '</h3>' +
+                                    '<p class="photo-caption">' + escapeHtml(photo.caption) + '</p>' +
+                                '</div>' +
+                                '<div class="photo-foot">' +
+                                    '<span>' + escapeHtml(formatDateID(photo.date)) + '</span>' +
+                                    '<span class="photo-cat">' + escapeHtml(photo.category) + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            function showPhoto(index) {
+                if (filteredPhotos.length === 0) return;
+                currentIndex = (index + filteredPhotos.length) % filteredPhotos.length;
+                var photo = filteredPhotos[currentIndex];
+                if (!photo) return;
+
+                if (lbImg) {
+                    lbImg.src = photo.src;
+                    lbImg.alt = photo.title || '';
+                }
+                if (lbCat) lbCat.textContent = photo.category || '';
+                if (lbTitle) lbTitle.textContent = photo.title || '';
+                if (lbDate) lbDate.textContent = formatDateID(photo.date);
+                if (lbCaption) lbCaption.textContent = photo.caption || '';
+                if (lbCounter) lbCounter.textContent = (currentIndex + 1) + ' / ' + filteredPhotos.length;
+            }
+
+            function openLightbox(index) {
+                if (!lightbox || filteredPhotos.length === 0) return;
+                showPhoto(index);
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.remove('open');
+                currentIndex = -1;
+                document.body.style.overflow = '';
+            }
+
+            if (filterTabs) {
+                filterTabs.addEventListener('click', function (e) {
+                    var btn = e.target.closest('.tab-btn');
+                    if (!btn) return;
+                    activeFilter = btn.getAttribute('data-filter') || 'Semua';
+                    renderTabs();
+                    renderGallery();
+                });
+            }
+
+            if (galleryGrid) {
+                galleryGrid.addEventListener('click', function (e) {
+                    var card = e.target.closest('.photo-card');
+                    if (!card) return;
+                    var idx = parseInt(card.getAttribute('data-index'), 10);
+                    if (!isNaN(idx)) openLightbox(idx);
+                });
+            }
+
+            if (lbClose) lbClose.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            if (lbPrev) {
+                lbPrev.addEventListener('click', function () {
+                    if (currentIndex !== -1) showPhoto(currentIndex - 1);
+                });
+            }
+            if (lbNext) {
+                lbNext.addEventListener('click', function () {
+                    if (currentIndex !== -1) showPhoto(currentIndex + 1);
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (!lightbox || !lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+                if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
+            });
+
+            updateCounter();
+            setInterval(updateCounter, 1000);
+            renderTabs();
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
+```
